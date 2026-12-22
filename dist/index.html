@@ -64,23 +64,30 @@
     <div class="copy">
       <p class="place">Comment Bay</p>
       <h2 id="bay-h">Every comment lands here.</h2>
-      <p class="body">Someone writes your word under a reel or a post, on Instagram or Facebook. DMLand picks up the comment.</p>
+      <div class="fold"><p class="body">Someone writes your word under a reel or a post, on Instagram or Facebook. DMLand picks up the comment.</p>
       <form class="say" id="say">
         <label for="word">Leave a comment. See where it goes.</label>
         <div class="field"><input id="word" name="word" value="GUIDE" maxlength="16" autocomplete="off" spellcheck="false" enterkeyhint="send"><button type="submit">Send</button></div>
-      </form>
+      </form></div>
     </div>
-    <div class="spr rider r1" data-land="0"><div class="bob"><img src="assets/balloon-rose.webp" alt=""><span class="bubble"><b data-word>GUIDE</b></span></div></div>
-    <div class="spr rider r2" data-land="1"><div class="bob slow"><img src="assets/balloon-amber.webp" alt=""><span class="bubble">link please</span></div></div>
-    <div class="spr rider r3" data-land="2"><div class="bob"><img src="assets/balloon-violet.webp" alt=""><span class="bubble">me too!</span></div></div>
+    <div class="phone" role="img" aria-label="A phone playing a reel. Someone types the word in the comments and sends it.">
+      <div class="view"><div class="reel"><img src="assets/reel.webp" alt="" loading="lazy" width="720" height="1260"><p class="hook">Comment <b data-word>GUIDE</b><br>and I'll send it to you</p>
+        <div class="side"><span><svg viewBox="0 0 24 24"><path d="M12 20.5C5 15.8 3 12.4 3 9a4.8 4.8 0 0 1 9-2.3A4.8 4.8 0 0 1 21 9c0 3.4-2 6.800-9 11.500Z"/></svg><small>2,418</small></span><span><svg viewBox="0 0 24 24"><path d="M12 3.500a8.5 8.5 0 1 0 4.3 15.800l4.2 1.200-1.200-4.200A8.5 8.5 0 0 0 12 3.500Z"/></svg><small>386</small></span><span><svg viewBox="0 0 24 24"><path d="M21 3 10.5 13.500M21 3l-6.5 18-4-7.500L3 9.5 21 3Z"/></svg><small>152</small></span></div>
+        <p class="by"><img src="assets/logo.svg" alt=""><b>your.account</b></p></div>
+        <div class="sheet"><h3>Comments</h3><div class="cms"><div class="cmi"><p class="cm mine"><i style="--c:#e8558a">A</i><span><small>ana.makes</small><b data-word>GUIDE</b></span></p><p class="cm"><i style="--c:#f0893a">L</i><span><small>leo.studio</small>link please</span></p><p class="cm"><i style="--c:#8f6bf2">M</i><span><small>mia.runs</small>me too!</span></p></div></div>
+        <div class="type"><span class="ph">Add a comment</span><span class="txt"></span><b class="go"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.500"/></svg></b></div></div></div>
+    </div>
+    <div class="spr rider r1" aria-hidden="true"><div class="bob"><img src="assets/balloon-rose.webp" alt=""></div><span class="bubble"><b data-word>GUIDE</b></span></div>
+    <div class="spr rider r2" aria-hidden="true"><div class="bob slow"><img src="assets/balloon-amber.webp" alt=""></div><span class="bubble">link please</span></div>
+    <div class="spr rider r3" aria-hidden="true"><div class="bob"><img src="assets/balloon-violet.webp" alt=""></div><span class="bubble">me too!</span></div>
   </div>
 </section>
 
 <section class="scene" id="post-office" aria-labelledby="post-h">
   <div class="stage">
     <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/post-m.webp"><img srcset="assets/post-md.webp 2240w, assets/post.webp 3200w" sizes="max(100vw, 250vh)" src="assets/post.webp" alt="" width="3200" height="1786" loading="lazy"></picture></div>
-    <svg class="trail comet" aria-hidden="true" data-d='[[-8,17],[16,11],[36,17],[47,40],[56,62],[68,65],"door"]' data-m='[[-14,52],[8,70],[32,77],[52,73],"door"]'><path/><path/><path/></svg>
-    <svg class="trail comet out" aria-hidden="true" data-d='["chimney",[69,9],[57,11],[45,21],[41,37],[47,46],[53,36],[46,25],[35,33],[24,50],"card"]' data-m='["chimney",[76,38],[84,46],[80,61],[60,66],"card"]'><path/><path/><path/></svg>
+    <svg class="trail comet" aria-hidden="true" data-d='["row",[50,68],[58,75],[69,67],"door"]' data-m='[[-14,52],[8,70],[32,77],[52,73],"door"]'><path/><path/><path/></svg>
+    <svg class="trail comet out" aria-hidden="true" data-d='["chimney",[69,8],[60,9],[52,20],[52,36],[59,41],[61,29],[53,19],[46,27],"screen"]' data-m='["chimney",[76,38],[84,46],[80,57],[62,60],"screen"]'><path/><path/><path/></svg>
     <div class="puff" aria-hidden="true"></div>
     <div class="spr office"><div class="bob slow"><div class="halo"></div><div class="iso"><img src="assets/office.webp" alt="A floating post office shaped like a chat bubble" loading="lazy" width="1700" height="1739"></div></div></div>
     <div class="copy"><div class="lift">
@@ -99,11 +106,19 @@
       <g class="lid"><path d="M17 6H223Q239 7 230 19L133 101Q120 111 107 101L10 19Q1 7 17 6Z" fill="url(#e2)" stroke="#dfa36c" stroke-width="1.6"/><circle cx="120" cy="96" r="22" fill="url(#e4)"/><g fill="#fff6e6"><circle cx="111" cy="96" r="3.4"/><circle cx="120" cy="96" r="3.4"/><circle cx="129" cy="96" r="3.4"/></g></g>
     </svg></div>
     <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="dm" role="img" aria-label="Example of the DM a commenter receives">
-      <div class="who"><img src="assets/logo.svg" width="34" height="34" alt=""><div><b>your.account</b><small>Active now</small></div></div>
-      <p class="msg">Hey! You asked for <b data-word>GUIDE</b>. Here it is.</p>
-      <p class="link"><b>Open the link</b><small>yoursite.com</small></p>
-      <p class="under"><b>your.account</b> Sent! Check your DMs.</p>
+    <div class="phone" role="img" aria-label="The same phone. A DM from your account arrives with the link inside.">
+      <div class="view"><div class="reel"><img src="assets/reel.webp" alt="" loading="lazy" width="720" height="1260"><p class="hook">Comment <b data-word>GUIDE</b><br>and I'll send it to you</p>
+        <div class="side"><span><svg viewBox="0 0 24 24"><path d="M12 20.5C5 15.8 3 12.4 3 9a4.8 4.8 0 0 1 9-2.3A4.8 4.8 0 0 1 21 9c0 3.4-2 6.800-9 11.500Z"/></svg><small>2,418</small></span><span><svg viewBox="0 0 24 24"><path d="M12 3.500a8.5 8.5 0 1 0 4.3 15.800l4.2 1.200-1.200-4.200A8.5 8.5 0 0 0 12 3.500Z"/></svg><small>386</small></span><span><svg viewBox="0 0 24 24"><path d="M21 3 10.5 13.500M21 3l-6.5 18-4-7.500L3 9.5 21 3Z"/></svg><small>152</small></span></div>
+        <p class="by"><img src="assets/logo.svg" alt=""><b>your.account</b></p></div>
+        <div class="sheet"><h3>Comments</h3><div class="cms"><div class="cmi"><p class="cm mine"><i style="--c:#e8558a">A</i><span><small>ana.makes</small><b data-word>GUIDE</b></span></p><p class="cm"><i style="--c:#f0893a">L</i><span><small>leo.studio</small>link please</span></p><p class="cm"><i style="--c:#8f6bf2">M</i><span><small>mia.runs</small>me too!</span></p></div></div>
+        <div class="type"><span class="ph">Add a comment</span><span class="txt"></span><b class="go"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.500"/></svg></b></div></div>
+        <p class="toast"><img src="assets/logo.svg" alt=""><span><b>your.account</b><small>sent you a message</small></span></p>
+        <div class="dm"><div class="top"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><img src="assets/logo.svg" alt=""><span><b>your.account</b><small>Active now</small></span></div>
+          <p class="in">Hey! You asked for <b data-word>GUIDE</b>. Here it is.</p>
+          <p class="in link"><b>Open the link</b><small>yoursite.com</small></p>
+          <div class="type"><span class="ph">Message</span></div></div>
+      </div>
+      <p class="reply"><small>Reply under the comment</small><b>Sent! Check your DMs.</b></p>
     </div>
   </div>
 </section>
@@ -114,15 +129,24 @@
     <div class="copy">
       <p class="place">Email Garden</p>
       <h2 id="garden-h">Ask for an email. Watch the list grow.</h2>
-      <p class="body">Turn it on and the link opens after they answer with their email. Every address stays on your computer, ready to export.</p>
+      <div class="fold"><p class="body">Turn it on and the link opens after they answer with their email. Every address stays on your computer, ready to export.</p></div>
     </div>
-    <div class="chat" role="img" aria-label="Example: the DM asks for an email, the person answers, the link is sent">
-      <p class="in">Reply with your email and the link is yours.</p>
-      <p class="outb">ana@example.com</p>
-      <p class="in">Thank you! Here it is.</p>
+    <div class="phone" role="img" aria-label="The DM asks for an email. The person types it, sends it and gets the link.">
+      <div class="view"><div class="dm"><div class="top"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><img src="assets/logo.svg" alt=""><span><b>your.account</b><small>Active now</small></span></div>
+        <p class="in ask1">Hey! Reply with your email and <b data-word>GUIDE</b> is yours.</p>
+        <p class="outb">ana@example.com</p>
+        <p class="in thanks">Thank you! Here it is.</p>
+        <p class="in link"><b>Open the link</b><small>yoursite.com</small></p>
+        <div class="type"><span class="ph">Message</span><span class="txt"></span><b class="go"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.500"/></svg></b></div></div></div>
     </div>
+    <div class="list" role="img" aria-label="The email joins your list in DMLand">
+      <p class="lh"><span>Email list</span><b class="n">339</b></p>
+      <div class="cms"><div class="cmi"><p class="new">ana@example.com<small>new</small></p><p>leo@example.com</p><p>mia@example.com</p></div></div>
+      <p class="csv">Export CSV</p>
+    </div>
+    <span class="chip" aria-hidden="true">ana@example.com</span>
     <div class="bed" aria-hidden="true">
-      <img src="assets/flower-rose.webp" alt="" style="--l:1%;--h:36"><img src="assets/flower-amber.webp" alt="" style="--l:13%;--h:27"><img src="assets/flower-rose.webp" alt="" style="--l:25%;--h:21"><img src="assets/flower-amber.webp" alt="" style="--l:62%;--h:28"><img src="assets/flower-rose.webp" alt="" style="--l:74%;--h:38"><img src="assets/flower-amber.webp" alt="" style="--l:87%;--h:50">
+      <img src="assets/flower-rose.webp" alt="" style="--l:1%;--h:36"><img src="assets/flower-amber.webp" alt="" style="--l:13%;--h:27"><img src="assets/flower-rose.webp" alt="" style="--l:29%;--h:25"><img src="assets/flower-amber.webp" alt="" style="--l:42%;--h:37"><img src="assets/flower-rose.webp" alt="" style="--l:91%;--h:33"><img src="assets/flower-amber.webp" alt="" style="--l:84%;--h:47">
     </div>
     <div class="arch"><img src="assets/arch.webp" alt="" loading="lazy"></div>
   </div>
