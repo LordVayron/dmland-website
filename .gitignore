@@ -1,0 +1,6 @@
+_work/
+.vercel/
+.env*
+node_modules/
+qa-output/
+*.log

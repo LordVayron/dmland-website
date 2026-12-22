@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DMLand: where comments become DMs</title>
+<meta name="description" content="Free, open source and self-hosted. Someone comments your word on Instagram or Facebook, DMLand replies and sends them your link by DM.">
+<meta name="theme-color" content="#c9675f">
+<meta property="og:title" content="Welcome to DMLand">
+<meta property="og:description" content="Where comments become DMs. Free, open source, on your own computer.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/sky.webp" as="image" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" href="assets/sky-m.webp" as="image" media="(max-width:760px)" fetchpriority="high">
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="#sky" aria-label="DMLand, back to top"><img src="assets/logo.svg" width="38" height="38" alt=""><span>DMLand</span></a>
+  <nav aria-label="Main">
+    <a class="hide-s" href="#post-office">How it works</a>
+    <a class="hide-s" href="#questions">Questions</a>
+    <a href="https://github.com/LordVayron/dmland">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="scene" id="sky" aria-label="Welcome">
+  <div class="stage">
+    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/sky-m.webp"><img src="assets/sky.webp" alt="" width="2048" height="1152" fetchpriority="high"></picture></div>
+    <img class="spr isle a" src="assets/isle.webp" alt="" data-y="-34">
+    <img class="spr isle b" src="assets/isle.webp" alt="" data-y="-60">
+    <img class="spr cloud c1" src="assets/clouds.webp" alt="" data-y="-46" data-x="-6">
+    <div class="copy hero">
+      <h1><span class="ln"><span>Welcome to</span></span> <span class="ln"><span>DMLand</span></span></h1>
+      <p class="lede">Where comments become DMs.</p>
+      <a class="pill" href="#get">Enter free</a>
+    </div>
+    <div class="spr balloon b1" data-y="-78"><div class="bob"><img src="assets/balloon-violet.webp" alt=""></div></div>
+    <div class="spr balloon b2" data-y="-120"><div class="bob slow"><img src="assets/balloon-amber.webp" alt=""></div></div>
+    <img class="spr cloud c2" src="assets/clouds.webp" alt="" data-y="-105" data-x="8">
+    <img class="spr cloud c3" src="assets/clouds.webp" alt="" data-y="-150" data-x="-10">
+  </div>
+</section>
+
+<section class="scene" id="bay" aria-labelledby="bay-h">
+  <div class="stage">
+    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/bay-m.webp"><img src="assets/bay.webp" alt="" width="2048" height="1152" loading="lazy"></picture></div>
+    <div class="copy">
+      <p class="place">Comment Bay</p>
+      <h2 id="bay-h">Every comment lands here.</h2>
+      <p class="body">Someone writes your word under a reel or a post, on Instagram or Facebook. DMLand is watching the sky.</p>
+      <form class="say" id="say">
+        <label for="word">Leave a comment. See where it goes.</label>
+        <div class="field"><input id="word" name="word" value="GUIDE" maxlength="16" autocomplete="off" spellcheck="false" enterkeyhint="send"><button type="submit">Send</button></div>
+      </form>
+    </div>
+    <div class="spr rider r1" data-land="0"><div class="bob"><img src="assets/balloon-rose.webp" alt=""><span class="bubble"><b data-word>GUIDE</b></span></div></div>
+    <div class="spr rider r2" data-land="1"><div class="bob slow"><img src="assets/balloon-amber.webp" alt=""><span class="bubble">link please</span></div></div>
+    <div class="spr rider r3" data-land="2"><div class="bob"><img src="assets/balloon-violet.webp" alt=""><span class="bubble">me too!</span></div></div>
+  </div>
+</section>
+
+<section class="scene" id="post-office" aria-labelledby="post-h">
+  <div class="stage">
+    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/post-m.webp"><img src="assets/post.webp" alt="" width="2048" height="1152" loading="lazy"></picture></div>
+    <svg class="trail" aria-hidden="true" data-d='[[-4,14],[18,19],[38,24],[47,41],[58,52],"door"]' data-m='[[-8,37],[6,44],[16,57],[42,64],"door"]'><path/><path/></svg>
+    <svg class="trail out" aria-hidden="true" data-d='["door",[70,80],[52,86],[34,78],[20,62]]' data-m='["door",[74,84],[36,74],[50,48]]'><path/><path/></svg>
+    <div class="spr office"><div class="bob slow"><div class="halo"></div><img src="assets/office.webp" alt="A floating post office shaped like a chat bubble" loading="lazy"></div></div>
+    <div class="copy"><div class="lift">
+      <p class="place">The Post Office</p>
+      <h2 id="post-h" class="swap"><span>It goes in as a comment.</span> <span>It comes out as a DM.</span></h2>
+      <p class="body">DMLand sends the DM first, then answers under the comment. Each comment gets one DM.</p>
+    </div></div>
+    <div class="fly-in" aria-hidden="true"><span class="bubble"><b data-word>GUIDE</b></span></div>
+    <img class="fly-out" src="assets/envelope.webp" alt="" loading="lazy">
+    <div class="dm" role="img" aria-label="Example of the DM a commenter receives">
+      <div class="who"><img src="assets/logo.svg" width="34" height="34" alt=""><div><b>your.account</b><small>Active now</small></div></div>
+      <p class="msg">Hey! You asked for <b data-word>GUIDE</b>. Here it is.</p>
+      <p class="link"><b>Open the link</b><small>yoursite.com</small></p>
+      <p class="under"><b>your.account</b> Sent! Check your DMs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="garden" aria-labelledby="garden-h">
+  <div class="stage">
+    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/garden-m.webp"><img src="assets/garden.webp" alt="" width="2048" height="1152" loading="lazy"></picture></div>
+    <div class="copy">
+      <p class="place">Email Garden</p>
+      <h2 id="garden-h">Ask for an email. Watch the list grow.</h2>
+      <p class="body">Turn it on and the link opens after they answer with their email. Every address stays on your computer, ready to export.</p>
+    </div>
+    <div class="chat" role="img" aria-label="Example: the DM asks for an email, the person answers, the link is sent">
+      <p class="in">Reply with your email and the link is yours.</p>
+      <p class="outb">ana@example.com</p>
+      <p class="in">Thank you! Here it is.</p>
+    </div>
+    <div class="bed" aria-hidden="true">
+      <img src="assets/flower-rose.webp" alt="" style="--l:1%;--h:36"><img src="assets/flower-amber.webp" alt="" style="--l:13%;--h:27"><img src="assets/flower-rose.webp" alt="" style="--l:25%;--h:21"><img src="assets/flower-amber.webp" alt="" style="--l:62%;--h:28"><img src="assets/flower-rose.webp" alt="" style="--l:74%;--h:38"><img src="assets/flower-amber.webp" alt="" style="--l:87%;--h:50">
+    </div>
+    <img class="arch" src="assets/arch.webp" alt="" loading="lazy">
+  </div>
+</section>
+
+<section class="scene" id="valley" aria-labelledby="valley-h">
+  <div class="stage">
+    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/valley-m.webp"><img src="assets/valley.webp" alt="" width="2048" height="1152" loading="lazy"></picture></div>
+    <div class="copy">
+      <h2 id="valley-h">See what every reel brings you.</h2>
+      <div class="tabs" role="tablist" aria-label="Dashboard screens">
+        <button role="tab" id="t0" aria-controls="screen" aria-selected="true" data-shot="home">Home</button><button role="tab" id="t1" aria-controls="screen" aria-selected="false" tabindex="-1" data-shot="automations">Automations</button><button role="tab" id="t2" aria-controls="screen" aria-selected="false" tabindex="-1" data-shot="editor">Editor</button><button role="tab" id="t3" aria-controls="screen" aria-selected="false" tabindex="-1" data-shot="analytics">Analytics</button>
+      </div>
+      <p class="demo">Real dashboard, demo data.</p>
+    </div>
+    <div class="screen-wrap"><div class="screen" id="screen" role="tabpanel" aria-labelledby="t0"><picture><source media="(max-width:760px)" srcset="assets/home-m.webp"><img id="shot" src="assets/home.webp" alt="DMLand dashboard, Home screen with demo data" loading="lazy"></picture></div></div>
+    <img class="front" src="assets/front.webp" alt="" loading="lazy">
+  </div>
+</section>
+
+<section class="dusk" aria-labelledby="more-h">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 id="more-h" class="up">Also in the box.</h2>
+    <dl class="ledger">
+      <div class="up"><dt>Follow first</dt><dd>On Instagram, ask people to follow you before the link opens.</dd></div>
+      <div class="up"><dt>A/B test</dt><dd>Two versions of the message that asks for the email. Keep the one that wins.</dd></div>
+      <div class="up"><dt>Content report</dt><dd>Which reels, hooks and hours work for you, with actions for next week.</dd></div>
+      <div class="up"><dt>Several brands</dt><dd>Connect many Instagram accounts and Facebook Pages in one place.</dd></div>
+      <div class="up"><dt>Safe pace</dt><dd>Stays under Meta's hourly limit. If Meta slows you down, it waits and tries again.</dd></div>
+      <div class="up"><dt>Tracked links</dt><dd>UTM parameters on every link you send.</dd></div>
+    </dl>
+    <div class="faq" id="questions">
+      <h2 class="up">Before you ask.</h2>
+      <div>
+        <details class="up"><summary>Is it really free?</summary><p>Yes. The code is open under the MIT license. There is no paid plan.</p></details>
+        <details class="up"><summary>Do I need to know how to code?</summary><p>An AI agent such as Claude Code or Codex can install it and walk you through each step. You also create a free Meta app, about 15 minutes.</p></details>
+        <details class="up"><summary>Is it allowed by Meta?</summary><p>DMLand uses the official Meta Graph API with your own app. Meta sets limits: only comments under 7 days old can get a DM. Facebook Pages are restricted faster than Instagram accounts, so DMLand sends slower there.</p></details>
+        <details class="up"><summary>Where is my data?</summary><p>In one file on your computer. DMLand talks to Meta and nobody else, unless you turn on the optional AI reading of the content report.</p></details>
+        <details class="up"><summary>Does my computer have to stay on?</summary><p>Yes. DMLand works while your computer and the program are on. When you come back, it catches up with the comments from the last 7 days.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene last" id="get" aria-labelledby="get-h">
+  <div class="stage">
+    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/night-m.webp"><img src="assets/night.webp" alt="" width="2048" height="1152" loading="lazy"></picture></div>
+    <svg class="trail" aria-hidden="true" data-d="[[104,66],[86,74],[70,72],[54,82],[36,79],[24,88],[13,82]]" data-m="[[106,78],[80,82],[56,79],[34,86],[8,84]]"><path/><path/></svg>
+    <img class="sail s1" src="assets/envelope.webp" alt="" loading="lazy"><img class="sail s2" src="assets/envelope.webp" alt="" loading="lazy"><img class="sail s3" src="assets/envelope.webp" alt="" loading="lazy">
+    <div class="copy">
+      <h2 id="get-h">It works while you sleep.</h2>
+      <p class="body">Leave your computer on. Then open the project with your AI agent and say:</p>
+      <div class="prompt"><code id="prompt">Install DMLand and guide me through the setup. <span>https://github.com/LordVayron/dmland</span></code><button type="button" id="copy">Copy</button></div>
+      <a class="pill" href="https://github.com/LordVayron/dmland">Get it on GitHub</a>
+      <p class="sr" role="status" id="copied"></p>
+    </div>
+    <footer><p>Free and open source, MIT license.</p><p>Not affiliated with Meta, Instagram, Facebook or ManyChat.</p></footer>
+  </div>
+</section>
+</main>
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
+<script src="js/world.js" defer></script>
+</body>
+</html>
