@@ -28,7 +28,7 @@
   $('#say').addEventListener('submit', (e) => {
     e.preventDefault(); setWord(); word.blur();
     const s = $('#post-office'), top = s.getBoundingClientRect().top + scrollY;
-    goal = null; if (lenis) lenis.scrollTo(top + (s.offsetHeight - innerHeight) * .12, { duration: 2.4 }); else scrollTo({ top });
+    goal = null; if (lenis) lenis.scrollTo(top + (s.offsetHeight - innerHeight) * .02, { duration: 2.4 }); else scrollTo({ top });
   });
 
   /* Copy the install prompt */
@@ -91,10 +91,9 @@
     for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c; d += `C${b[0] + (c[0] - a[0]) / 6},${b[1] + (c[1] - a[1]) / 6} ${c[0] - (e[0] - b[0]) / 6},${c[1] - (e[1] - b[1]) / 6} ${c}`; }
     return d;
   }
-  const dm = $('.dm'), under = () => { const c = $('#post-office .copy'), t = $('#post-h'); return c.offsetTop + t.getBoundingClientRect().bottom - c.getBoundingClientRect().top; };
-  const slot = () => { const [w, h] = size($('#post-office')); return small.matches ? { x: (w - dm.offsetWidth) / 2, y: Math.max(h * .315, under() + 18) } : { x: $('#post-office .copy').offsetLeft, y: h * .47 }; };
-  const spot = (fx, fy) => (w, h) => { const o = $('.office'); return [(o.offsetLeft + o.offsetWidth * fx) / w * 100, (o.offsetTop + o.offsetHeight * fy) / h * 100]; };
-  const places = { door: spot(.63, .46), chimney: spot(.68, .1), card: (w, h) => { const s = slot(); return [(s.x + dm.offsetWidth / 2) / w * 100, (s.y + dm.offsetHeight * .5) / h * 100]; } };
+  const poPhone = $('#post-office .phone');
+  const spot = (sel, fx, fy) => (w, h) => { const o = $(sel); return [(o.offsetLeft + o.offsetWidth * fx) / w * 100, (o.offsetTop + o.offsetHeight * fy) / h * 100]; };
+  const places = { door: spot('.office', .63, .46), chimney: spot('.office', .68, .1), row: spot('#post-office .phone', .42, .56), screen: spot('#post-office .phone', .5, .46) };
   const trails = $$('.trail').map((svg) => {
     const paths = $$('path', svg), comet = svg.matches('.comet'), t = { svg, paths, len: 0, at: 0,
       build() { const [w, h] = size(svg.closest('.scene')), pts = JSON.parse(small.matches ? svg.dataset.m : svg.dataset.d).map((p) => places[p] ? places[p](w, h) : p), d = curve(pts, w, h); paths.forEach((p) => p.setAttribute('d', d)); t.len = paths[0].getTotalLength(); if (!comet) paths.forEach((p) => { p.style.strokeDasharray = `${t.len} ${t.len}`; }); t.draw(t.at); },
@@ -125,12 +124,28 @@
   const app = $('.app'), lift = () => Math.min(0, (innerHeight - app.offsetHeight) / 2 + innerHeight * .03 - app.offsetTop);
   st.to([app, '#sky .hero'], { y: lift, duration: .36, ease: 'sine.inOut' }, 0).to('.tilt', { rotationX: 0, duration: .36, ease: 'sine.inOut' }, 0).to('#sky .hero', { autoAlpha: 0, duration: .13 }, .06).to(app, { autoAlpha: 0, duration: .09 }, .48);
 
-  /* Bay: balloons come in to land */
-  const bay = $('#bay');
-  const bt = gsap.timeline({ scrollTrigger: { trigger: bay, start: 'top 70%', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true }, defaults: { ease: 'power2.out', duration: .7 } });
-  $$('.rider', bay).forEach((r, i) => bt.fromTo(r, { y: () => innerHeight * -(.6 + i * .12), x: () => innerWidth * [.1, .08, -.07][i], rotation: 3 - i * 2 }, { y: 0, x: 0, rotation: 0 }, i * .16));
-  bt.to({}, { duration: .1 });
-  rise('#bay .copy>*', bay);
+  /* Someone types: letters appear one by one, the placeholder steps aside */
+  const typing = (root, text) => { const t = $('.txt', root), ph = $('.type .ph', root), o = { v: 0 }; let sent = false;
+    const show = () => { const s = text(), n = sent ? 0 : Math.round(o.v * s.length); t.textContent = s.slice(0, n); ph.style.display = n ? 'none' : ''; };
+    return { o, to: { v: 1, ease: 'none', onUpdate: show }, sent: { v: 1.001, duration: .001, onUpdate() { sent = o.v > 1; show(); } } }; };
+  const press = (tl, el, at) => tl.to(el, { scale: .78, duration: .012 }, at).to(el, { scale: 1, duration: .025 }, at + .012);
+  const drop = (root) => () => -$('.cmi>*', root).offsetHeight; // the list starts one row up, so the new row slides in from above
+
+  /* Bay: a reel plays, someone comments, a balloon carries the comment off */
+  const bay = $('#bay'), bp = $('.phone', bay), r1 = $('.r1'), tag = $('.r1 .bubble'), say1 = typing(bay, () => word.value.trim() || 'GUIDE');
+  const bt = gsap.timeline({ scrollTrigger: { trigger: bay, start: 'top 70%', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true }, defaults: { ease: 'power2.out' } });
+  gsap.set('.rider .bubble', { xPercent: -50 });
+  bt.fromTo(bp, { y: () => innerHeight * (small.matches ? .42 : .7), rotation: 7 }, { y: () => small.matches ? innerHeight * .3 : 0, rotation: small.matches ? 0 : -2.5, duration: .25 }, 0);
+  if (small.matches) bt.to('#bay .fold', { autoAlpha: 0, duration: .05 }, .27).to(bp, { y: 0, duration: .1, ease: 'sine.inOut' }, .28);
+  [['.r2', -.55, .06, .04], ['.r3', -.7, -.05, .1], ['.r1', -.6, .06, .16]].forEach(([s, y, x, at]) => bt.fromTo(s, { y: () => innerHeight * (small.matches ? -.06 : y), x: () => innerWidth * (small.matches ? (s === '.r1' ? .4 : -.4) : x), rotation: 3 }, { y: 0, x: 0, rotation: 0, duration: small.matches ? .2 : .32 }, at + (small.matches ? .28 : 0)));
+  bt.fromTo($('.sheet', bay), { yPercent: 104 }, { yPercent: 0, duration: .1 }, .36)
+    .fromTo($('.cmi', bay), { y: drop(bay) }, { y: 0, duration: .05 }, .645).fromTo($('.mine', bay), { autoAlpha: 0 }, { autoAlpha: 1, duration: .04 }, .655)
+    .to(say1.o, { ...say1.to, duration: .13 }, .47).to(say1.o, say1.sent, .635);
+  press(bt, $('.go', bay), .615);
+  const away = (axis) => () => axis === 'x' ? bp.offsetLeft + bp.offsetWidth * .42 - r1.offsetLeft - r1.offsetWidth / 2 : bp.offsetTop + bp.offsetHeight * .56 - r1.offsetTop - r1.offsetHeight;
+  bt.fromTo(tag, { x: away('x'), y: away('y'), scale: .7 }, { x: 0, y: 0, scale: 1, duration: .13, ease: 'sine.inOut' }, .72).fromTo(tag, { autoAlpha: 0 }, { autoAlpha: 1, duration: .02 }, .72)
+    .to(r1, { y: () => innerHeight * -.09, rotation: -3, duration: .13, ease: 'sine.inOut' }, .86).to({}, { duration: .01 }, .99);
+  rise('#bay .place,#bay h2,#bay .fold>*', bay);
 
   /* Post office: the comment goes in, the letter comes out */
   const po = $('#post-office'), inn = trail('#post-office .trail:not(.out)'), out = trail('#post-office .out');
@@ -147,12 +162,14 @@
   } });
   inn.draw(0); out.draw(0); gsap.set(h2, { autoAlpha: 0, y: 30 });
   gsap.set(env, { transformPerspective: 800 }); gsap.set('.lid-up', { transformOrigin: '50% 100%', scaleY: 0 }); gsap.set('.lid', { transformOrigin: '50% 0%' });
-  gsap.set(dm, { left: 0, top: 0 });
+  const dmv = $('#post-office .dm'); gsap.set(dmv, { autoAlpha: 0 });
+  // On a wide screen the phone is there from the start. On a phone-sized screen it comes up once the letter is out.
+  const phoneIn = small.matches ? null : gsap.fromTo(poPhone, { y: () => innerHeight * .5, rotation: 5 }, { y: 0, rotation: -2, ease: 'none', scrollTrigger: { trigger: po, start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true } });
   const vent = () => { const [w, h] = size(po), [x, y] = places.chimney(w, h); return { x: x * w / 100, y: y * h / 100 }; };
   gsap.timeline({ scrollTrigger: act(po, { start: 'top 25%' }), defaults: { ease: 'power2.out' } })
     // The comment glides in and up the garden path
     .to(a.o, a.to, .03)
-    .fromTo(inE, { scale: 1.15 }, { scale: .8, duration: .2, ease: 'sine.inOut' }, .06)
+    .fromTo(inE, { autoAlpha: 0 }, { autoAlpha: 1, duration: .02 }, .03).fromTo(inE, { scale: .7 }, { scale: 1.15, duration: .08 }, .03).to(inE, { scale: .8, duration: .13, ease: 'sine.inOut' }, .13)
     .to(inE, { scale: .14, duration: .075, ease: 'power1.in' }, .265)
     .to(inE, { autoAlpha: 0, duration: .012 }, .33)
     // The house takes it: light swells, the island dips, the chimney puffs
@@ -164,32 +181,44 @@
     .fromTo(puff, { x: () => vent().x, y: () => vent().y + 14, scale: .15 }, { x: () => vent().x, y: () => vent().y - 26, scale: 1.25, duration: .1 }, .385)
     .to(puff, { opacity: 1, duration: .025 }, .385).to(puff, { opacity: 0, duration: .07, ease: 'none' }, .415)
     // The letter leaves through the chimney, loops once and glides down
-    .set(outE, { autoAlpha: 1 }, .4)
+    .fromTo(outE, { autoAlpha: 0 }, { autoAlpha: 1, duration: .004 }, .4)
     .to(b.o, b.to, .4)
     .fromTo(outE, { scale: .1 }, { scale: .72, duration: .1 }, .4)
-    .to(outE, { scale: 1.12, duration: .19, ease: 'sine.inOut' }, .54)
-    .to('#post-office .body', { autoAlpha: 0, duration: .05 }, .5)
-    .to('#post-office .lift', { y: () => small.matches ? 0 : innerHeight * -.15, duration: .13, ease: 'sine.inOut' }, .5)
+    .to(outE, { scale: 1, duration: .19, ease: 'sine.inOut' }, .54)
+    .fromTo('.toast', { yPercent: -170 }, { yPercent: 0, duration: .05 }, .685)
     // It opens, and the DM comes out of it
     .to('.lid', { scaleY: .001, duration: .028, ease: 'power1.in' }, .735)
     .to('.lid-up', { scaleY: 1, duration: .035 }, .763)
     .to('.letter', { y: -50, duration: .05 }, .775)
-    .fromTo(dm, { autoAlpha: 0 }, { autoAlpha: 1, duration: .022, ease: 'none' }, .805)
-    .fromTo(dm, { x: () => slot().x, y: () => slot().y - 46, scale: .46 }, { x: () => slot().x, y: () => slot().y, scale: 1, duration: .075, ease: 'power3.out' }, .805)
-    .to(env, { x: () => dm.offsetWidth * (small.matches ? .3 : .47), y: () => dm.offsetHeight * .44, rotation: 11, scale: .84, duration: .08, ease: 'power2.inOut' }, .81)
-    .to('.letter', { y: -20, duration: .05 }, .82)
-    .from('.dm .link', { autoAlpha: 0, y: 14, duration: .035 }, .87)
-    .from('.dm .under', { autoAlpha: 0, duration: .035 }, .9)
-    .to({}, { duration: .06 }, .94);
+    .to(dmv, { autoAlpha: 1, duration: .03, ease: 'none' }, .82)
+    .fromTo('#post-office .in:not(.link)', { scale: .5, y: 30, transformOrigin: '20% 100%', autoAlpha: 0 }, { scale: 1, y: 0, autoAlpha: 1, duration: .045 }, .835)
+    .to(env, { x: () => poPhone.offsetWidth * .47, y: () => poPhone.offsetHeight * .46, rotation: 11, scale: .7, duration: .08, ease: 'power2.inOut' }, .82)
+    .to('.letter', { y: -20, duration: .05 }, .83)
+    .from('#post-office .link', { autoAlpha: 0, y: 14, duration: .035 }, .87)
+    .from('.reply', { autoAlpha: 0, scale: .7, transformOrigin: '0% 100%', duration: .04, ease: 'back.out(1.5)' }, .895)
+    .to({}, { duration: .035 }, .965);
+  if (small.matches) gsap.timeline({ scrollTrigger: act(po, { start: 'top 25%' }) }).to({}, { duration: 1 }, 0).to('#post-office .body', { autoAlpha: 0, duration: .05 }, .5).fromTo(poPhone, { y: () => innerHeight * .8 }, { y: 0, duration: .16, ease: 'power2.out' }, .52);
   rise('#post-office .place,#post-office .swap', po);
 
   /* Garden: emails bloom */
   const ga = $('#garden');
   gsap.fromTo('.arch', { yPercent: 6 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: ga, start: 'top 80%', end: 'bottom bottom', scrub: true } });
-  const gt = gsap.timeline({ scrollTrigger: { trigger: ga, start: 'top 45%', end: 'bottom 105%', scrub: true }, defaults: { ease: 'power2.out', duration: .3 } });
-  $$('.bed img').forEach((f, i) => gt.fromTo(f, { yPercent: 104, rotation: i % 2 ? 9 : -9 }, { yPercent: 0, rotation: i % 2 ? 2 : -2 }, [0, .34, .16, .22, .42, .08][i]));
-  $$('.chat p').forEach((p, i) => gt.fromTo(p, { autoAlpha: 0, y: 34, scale: .94, transformOrigin: i === 1 ? '100% 100%' : '0% 100%' }, { autoAlpha: 1, y: 0, scale: 1, duration: .13 }, .12 + i * .2));
-  rise('#garden .copy>*', ga);
+  const gp = $('.phone', ga), list = $('.list'), chip = $('.chip'), num = $('.list .n'), say2 = typing(ga, () => 'ana@example.com'), tally = { v: 338 };
+  gsap.fromTo(gp, { y: () => innerHeight * .55, rotation: -5 }, { y: () => small.matches ? innerHeight * .24 : 0, rotation: small.matches ? 0 : 2, ease: 'none', scrollTrigger: { trigger: ga, start: 'top 85%', end: 'top top', scrub: true, invalidateOnRefresh: true } });
+  const gt = gsap.timeline({ scrollTrigger: { trigger: ga, start: 'top top', end: 'bottom 104%', scrub: true, invalidateOnRefresh: true }, defaults: { ease: 'power2.out', duration: .06 } });
+  if (small.matches) gt.to('#garden .fold', { autoAlpha: 0, duration: .05 }, .04).fromTo(gp, { y: () => innerHeight * .24 }, { y: 0, duration: .1, ease: 'sine.inOut', immediateRender: false }, .05);
+  const pop = (sel, at, o = '0% 100%') => gt.fromTo(sel, { autoAlpha: 0, y: 26, scale: .8, transformOrigin: o }, { autoAlpha: 1, y: 0, scale: 1 }, at);
+  pop('.ask1', .05); gt.to(say2.o, { ...say2.to, duration: .2 }, .15).to(say2.o, say2.sent, .385); press(gt, $('.go', ga), .365); pop('#garden .outb', .39, '100% 100%');
+  gt.fromTo(list, { autoAlpha: 0, x: () => small.matches ? 0 : -50, y: 40 }, { autoAlpha: 1, x: 0, y: 0, duration: .1 }, .3);
+  // The address travels from the chat into the list, the list makes room, the count goes up and the flowers open.
+  const mid = (box, fx, fy) => ({ x: () => box.offsetLeft + box.offsetWidth * fx, y: () => box.offsetTop + box.offsetHeight * fy });
+  gt.fromTo(chip, { ...mid(gp, .62, .32), scale: .9 }, { ...mid(list, .42, .42), scale: 1, duration: .14, ease: 'sine.inOut' }, .47).fromTo(chip, { autoAlpha: 0 }, { autoAlpha: 1, duration: .02 }, .47).to(chip, { autoAlpha: 0, scale: .9, duration: .03 }, .61)
+    .fromTo($('.cmi', list), { y: drop(list) }, { y: 0, duration: .05 }, .585).fromTo($('.new', list), { autoAlpha: 0 }, { autoAlpha: 1, duration: .04 }, .605)
+    .to(tally, { v: 339, duration: .02, ease: 'none', onUpdate: () => { num.textContent = Math.round(tally.v); } }, .62).fromTo(num, { scale: 1 }, { scale: 1.3, duration: .03, transformOrigin: '100% 60%' }, .62).to(num, { scale: 1, duration: .05 }, .65);
+  num.textContent = 338; pop('.thanks', .7); pop('#garden .link', .78);
+  $$('.bed img').forEach((f, i) => gt.fromTo(f, { yPercent: 104, rotation: i % 2 ? 9 : -9 }, { yPercent: 0, rotation: i % 2 ? 2 : -2, duration: .24 }, [.02, .5, .3, .56, .62, .1][i]));
+  gt.to({}, { duration: .06 }, .94);
+  rise('#garden .place,#garden h2,#garden .fold>*', ga);
 
   /* Valley: the light in the mist is the dashboard */
   const va = $('#valley'), box = $('.screen');
