@@ -96,10 +96,15 @@
   gsap.timeline({ defaults: { ease: 'power3.out' } })
     .from('#sky .ln>span', { yPercent: 38, autoAlpha: 0, duration: 1.3, stagger: .14 }, .1)
     .from('#sky .lede', { y: 18, autoAlpha: 0, duration: .9 }, .75)
-    .from('#sky .pill', { y: 12, autoAlpha: 0, duration: .8 }, .9);
+    .from('#sky .pill', { y: 12, autoAlpha: 0, duration: .8 }, .9)
+    .from('.glass', { y: 90, autoAlpha: 0, duration: 1.4 }, .45)
+    .from('.ask', { scale: .6, autoAlpha: 0, duration: .6, transformOrigin: '100% 100%', ease: 'back.out(1.6)' }, 1.5)
+    .from('.got', { scale: .6, autoAlpha: 0, duration: .6, transformOrigin: '0% 100%', ease: 'back.out(1.6)' }, 2.1);
   const st = gsap.timeline({ scrollTrigger: act(sky, { end: 'bottom top' }), defaults: { ease: 'none', duration: 1 } });
-  $$('.spr', sky).forEach((e) => st.to(e, { y: () => innerHeight * e.dataset.y / 100, x: () => innerWidth * (e.dataset.x || 0) / 100 }, 0));
-  st.to('#sky .hero', { y: () => innerHeight * -.16, duration: .5 }, 0).to('#sky .hero', { autoAlpha: 0, duration: .2 }, .22);
+  // The front clouds wait until the app is out in the open, then close over it.
+  $$('.spr', sky).forEach((e) => { const at = e.matches('.c2,.c3') ? .3 : 0; st.to(e, { y: () => innerHeight * e.dataset.y / 100, x: () => innerWidth * (e.dataset.x || 0) / 100, duration: 1 - at }, at); });
+  const app = $('.app'), lift = () => Math.min(0, (innerHeight - app.offsetHeight) / 2 + innerHeight * .03 - app.offsetTop);
+  st.to([app, '#sky .hero'], { y: lift, duration: .36, ease: 'sine.inOut' }, 0).to('.tilt', { rotationX: 0, duration: .36, ease: 'sine.inOut' }, 0).to('#sky .hero', { autoAlpha: 0, duration: .13 }, .06).to(app, { autoAlpha: 0, duration: .09 }, .48);
 
   /* Bay: balloons come in to land */
   const bay = $('#bay');
