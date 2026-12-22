@@ -33,7 +33,7 @@
 
 <section class="scene" id="sky" aria-label="Welcome">
   <div class="stage">
-    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/sky-m.webp"><img src="assets/sky.webp" alt="" width="2048" height="1152" fetchpriority="high"></picture></div>
+    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/sky-m.webp"><img srcset="assets/sky-md.webp 2240w, assets/sky.webp 3200w" sizes="max(100vw, 250vh)" src="assets/sky.webp" alt="" width="3200" height="1786" fetchpriority="high"></picture></div>
     <img class="spr isle a" src="assets/isle.webp" alt="" data-y="-34">
     <img class="spr isle b" src="assets/isle.webp" alt="" data-y="-60">
     <img class="spr cloud c1" src="assets/clouds.webp" alt="" data-y="-46" data-x="-6">
@@ -51,7 +51,7 @@
 
 <section class="scene" id="bay" aria-labelledby="bay-h">
   <div class="stage">
-    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/bay-m.webp"><img src="assets/bay.webp" alt="" width="2048" height="1152" loading="lazy"></picture></div>
+    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/bay-m.webp"><img srcset="assets/bay-md.webp 2240w, assets/bay.webp 3200w" sizes="max(100vw, 250vh)" src="assets/bay.webp" alt="" width="3200" height="1786" loading="lazy"></picture></div>
     <div class="copy">
       <p class="place">Comment Bay</p>
       <h2 id="bay-h">Every comment lands here.</h2>
@@ -69,10 +69,10 @@
 
 <section class="scene" id="post-office" aria-labelledby="post-h">
   <div class="stage">
-    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/post-m.webp"><img src="assets/post.webp" alt="" width="2048" height="1152" loading="lazy"></picture></div>
+    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/post-m.webp"><img srcset="assets/post-md.webp 2240w, assets/post.webp 3200w" sizes="max(100vw, 250vh)" src="assets/post.webp" alt="" width="3200" height="1786" loading="lazy"></picture></div>
     <svg class="trail" aria-hidden="true" data-d='[[-4,14],[18,19],[38,24],[47,41],[58,52],"door"]' data-m='[[-8,37],[6,44],[16,57],[42,64],"door"]'><path/><path/></svg>
     <svg class="trail out" aria-hidden="true" data-d='["door",[70,80],[52,86],[34,78],[20,62]]' data-m='["door",[74,84],[36,74],[50,48]]'><path/><path/></svg>
-    <div class="spr office"><div class="bob slow"><div class="halo"></div><img src="assets/office.webp" alt="A floating post office shaped like a chat bubble" loading="lazy"></div></div>
+    <div class="spr office"><div class="bob slow"><div class="halo"></div><div class="iso"><img src="assets/office.webp" alt="A floating post office shaped like a chat bubble" loading="lazy" width="1700" height="1739"></div></div></div>
     <div class="copy"><div class="lift">
       <p class="place">The Post Office</p>
       <h2 id="post-h" class="swap"><span>It goes in as a comment.</span> <span>It comes out as a DM.</span></h2>
@@ -91,7 +91,7 @@
 
 <section class="scene" id="garden" aria-labelledby="garden-h">
   <div class="stage">
-    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/garden-m.webp"><img src="assets/garden.webp" alt="" width="2048" height="1152" loading="lazy"></picture></div>
+    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/garden-m.webp"><img srcset="assets/garden-md.webp 2240w, assets/garden.webp 3200w" sizes="max(100vw, 250vh)" src="assets/garden.webp" alt="" width="3200" height="1786" loading="lazy"></picture></div>
     <div class="copy">
       <p class="place">Email Garden</p>
       <h2 id="garden-h">Ask for an email. Watch the list grow.</h2>
@@ -105,13 +105,13 @@
     <div class="bed" aria-hidden="true">
       <img src="assets/flower-rose.webp" alt="" style="--l:1%;--h:36"><img src="assets/flower-amber.webp" alt="" style="--l:13%;--h:27"><img src="assets/flower-rose.webp" alt="" style="--l:25%;--h:21"><img src="assets/flower-amber.webp" alt="" style="--l:62%;--h:28"><img src="assets/flower-rose.webp" alt="" style="--l:74%;--h:38"><img src="assets/flower-amber.webp" alt="" style="--l:87%;--h:50">
     </div>
-    <img class="arch" src="assets/arch.webp" alt="" loading="lazy">
+    <div class="arch"><img src="assets/arch.webp" alt="" loading="lazy"></div>
   </div>
 </section>
 
 <section class="scene" id="valley" aria-labelledby="valley-h">
   <div class="stage">
-    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/valley-m.webp"><img src="assets/valley.webp" alt="" width="2048" height="1152" loading="lazy"></picture></div>
+    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/valley-m.webp"><img srcset="assets/valley-md.webp 2240w, assets/valley.webp 3200w" sizes="max(100vw, 250vh)" src="assets/valley.webp" alt="" width="3200" height="1786" loading="lazy"></picture></div>
     <div class="copy">
       <h2 id="valley-h">See what every reel brings you.</h2>
       <div class="tabs" role="tablist" aria-label="Dashboard screens">
@@ -120,7 +120,7 @@
       <p class="demo">Real dashboard, demo data.</p>
     </div>
     <div class="screen-wrap"><div class="screen" id="screen" role="tabpanel" aria-labelledby="t0"><picture><source media="(max-width:760px)" srcset="assets/home-m.webp"><img id="shot" src="assets/home.webp" alt="DMLand dashboard, Home screen with demo data" loading="lazy"></picture></div></div>
-    <img class="front" src="assets/front.webp" alt="" loading="lazy">
+    <div class="front"><img src="assets/front.webp" alt="" loading="lazy" width="2600" height="718"></div>
   </div>
 </section>
 
@@ -151,7 +151,7 @@
 
 <section class="scene last" id="get" aria-labelledby="get-h">
   <div class="stage">
-    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/night-m.webp"><img src="assets/night.webp" alt="" width="2048" height="1152" loading="lazy"></picture></div>
+    <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/night-m.webp"><img srcset="assets/night-md.webp 2240w, assets/night.webp 3200w" sizes="max(100vw, 250vh)" src="assets/night.webp" alt="" width="3200" height="1786" loading="lazy"></picture></div>
     <svg class="trail" aria-hidden="true" data-d="[[104,66],[86,74],[70,72],[54,82],[36,79],[24,88],[13,82]]" data-m="[[106,78],[80,82],[56,79],[34,86],[8,84]]"><path/><path/></svg>
     <img class="sail s1" src="assets/envelope.webp" alt="" loading="lazy"><img class="sail s2" src="assets/envelope.webp" alt="" loading="lazy"><img class="sail s3" src="assets/envelope.webp" alt="" loading="lazy">
     <div class="copy">
@@ -165,6 +165,7 @@
   </div>
 </section>
 </main>
+<script src="js/lenis.min.js" defer></script>
 <script src="js/gsap.min.js" defer></script>
 <script src="js/ScrollTrigger.min.js" defer></script>
 <script src="js/world.js" defer></script>
