@@ -9,7 +9,11 @@
 <meta property="og:title" content="Welcome to DMLand">
 <meta property="og:description" content="Where comments become DMs. Free, open source, on your own computer.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:url" content="https://getdmland.vercel.app/">
+<meta property="og:image" content="https://getdmland.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://getdmland.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
@@ -55,7 +59,7 @@
     <div class="copy">
       <p class="place">Comment Bay</p>
       <h2 id="bay-h">Every comment lands here.</h2>
-      <p class="body">Someone writes your word under a reel or a post, on Instagram or Facebook. DMLand is watching the sky.</p>
+      <p class="body">Someone writes your word under a reel or a post, on Instagram or Facebook. DMLand picks up the comment.</p>
       <form class="say" id="say">
         <label for="word">Leave a comment. See where it goes.</label>
         <div class="field"><input id="word" name="word" value="GUIDE" maxlength="16" autocomplete="off" spellcheck="false" enterkeyhint="send"><button type="submit">Send</button></div>
@@ -139,9 +143,9 @@
     <div class="faq" id="questions">
       <h2 class="up">Before you ask.</h2>
       <div>
-        <details class="up"><summary>Is it really free?</summary><p>Yes. The code is open under the MIT license. There is no paid plan.</p></details>
-        <details class="up"><summary>Do I need to know how to code?</summary><p>An AI agent such as Claude Code or Codex can install it and walk you through each step. You also create a free Meta app, about 15 minutes.</p></details>
-        <details class="up"><summary>Is it allowed by Meta?</summary><p>DMLand uses the official Meta Graph API with your own app. Meta sets limits: only comments under 7 days old can get a DM. Facebook Pages are restricted faster than Instagram accounts, so DMLand sends slower there.</p></details>
+        <details class="up"><summary>Is DMLand free?</summary><p>Yes. The code is open under the MIT license. There is no paid plan.</p></details>
+        <details class="up"><summary>Do I need to know how to code?</summary><p>No. An AI agent such as Claude Code or Codex installs DMLand and walks you through each step. You also create a free Meta app, which takes about 15 minutes.</p></details>
+        <details class="up"><summary>Is it allowed by Meta?</summary><p>DMLand uses the official Meta Graph API with your own app. Meta sets limits: you have 7 days to answer a comment with a DM. Meta restricts Facebook Pages faster than Instagram accounts, so DMLand sends slower there.</p></details>
         <details class="up"><summary>Where is my data?</summary><p>In one file on your computer. DMLand talks to Meta and nobody else, unless you turn on the optional AI reading of the content report.</p></details>
         <details class="up"><summary>Does my computer have to stay on?</summary><p>Yes. DMLand works while your computer and the program are on. When you come back, it catches up with the comments from the last 7 days.</p></details>
       </div>
