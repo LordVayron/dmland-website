@@ -146,7 +146,7 @@ footer{position:absolute;inset:auto 0 0;z-index:5;display:flex;justify-content:s
  .prompt code{font-size:.92rem}
  .isle.a{top:9%;right:3%}.isle.b{left:4%;top:16%}
  .cloud{width:300%;left:-100%}.c3{width:360%;left:-130%}
- .b1{left:5%;bottom:15%;width:8rem}.b2{right:9%;bottom:25%}
+ .b1{left:3%;bottom:11%;width:min(8rem,15svh)}.b2{right:9%;bottom:25%}
  #bay .stage,#post-office .stage{align-items:flex-start}
  .r1{right:44%;top:57%;width:8.5rem}.r2{right:26%;top:75%;width:5rem}.r3{right:74%;top:83%;width:4rem}
  .office{width:92vw;right:4%;top:61%}

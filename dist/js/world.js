@@ -96,7 +96,8 @@
   gsap.fromTo('.office', { y: () => innerHeight * .4 }, { y: 0, ease: 'none', scrollTrigger: { trigger: po, start: 'top bottom', end: 'top top', scrub: .7, invalidateOnRefresh: true } });
   const a = ride(inE, inn, { duration: .34, draw: true, ease: 'sine.inOut' }), b = ride(outE, out, { duration: .26, draw: true, ease: 'sine.inOut' });
   inn.draw(0); out.draw(0); gsap.set(h2, { autoAlpha: 0, y: 30 });
-  const slot = () => { const [w, h] = size(po); return small.matches ? { x: (w - dm.offsetWidth) / 2, y: h * .315 } : { x: $('#post-office .copy').offsetLeft, y: h * .47 }; };
+  const under = () => { const c = $('#post-office .copy'), t = $('#post-h'); return c.offsetTop + t.getBoundingClientRect().bottom - c.getBoundingClientRect().top; };
+  const slot = () => { const [w, h] = size(po); return small.matches ? { x: (w - dm.offsetWidth) / 2, y: Math.max(h * .315, under() + 18) } : { x: $('#post-office .copy').offsetLeft, y: h * .47 }; };
   gsap.set(dm, { left: 0, top: 0 });
   gsap.timeline({ scrollTrigger: act(po, { start: 'top 25%' }), defaults: { ease: 'power2.out' } })
     .to(a.o, a.to, .04)
