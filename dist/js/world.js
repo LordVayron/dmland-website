@@ -2,7 +2,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = !document.documentElement.classList.contains('fly');
 
-  let lenis = null;
+  let lenis = null, goal = null;
 
   /* Dashboard tabs */
   const tabs = $$('.tabs button'), shot = $('#shot'), src = shot.previousElementSibling, screenEl = $('#screen');
@@ -28,7 +28,7 @@
   $('#say').addEventListener('submit', (e) => {
     e.preventDefault(); setWord(); word.blur();
     const s = $('#post-office'), top = s.getBoundingClientRect().top + scrollY;
-    if (lenis) lenis.scrollTo(top + (s.offsetHeight - innerHeight) * .2, { duration: 2.2 }); else scrollTo({ top });
+    goal = null; if (lenis) lenis.scrollTo(top + (s.offsetHeight - innerHeight) * .12, { duration: 2.4 }); else scrollTo({ top });
   });
 
   /* Copy the install prompt */
@@ -49,10 +49,25 @@
   ScrollTrigger.config({ ignoreMobileResize: true });
   // One clock: the wheel moves a single eased scroll position, and every layer reads that same position in the same frame.
   if (window.Lenis) {
-    lenis = new Lenis({ lerp: .085, wheelMultiplier: .9, autoRaf: false });
+    // The wheel only sets a destination. The page travels there like a weight on a soft spring, so speed
+    // builds up and dies down gradually. Plain easing starts every wheel notch at full speed, which reads as small tugs.
+    const pull = 7; let pos = 0, vel = 0, put = 0, clock = 0;
+    lenis = new Lenis({ lerp: .085, wheelMultiplier: .95, autoRaf: false, virtualScroll({ deltaX, deltaY, event: e }) {
+      if (e.type !== 'wheel' || e.ctrlKey || e.shiftKey || Math.abs(deltaX) > Math.abs(deltaY)) return true;
+      e.preventDefault(); if (goal === null) { goal = pos = put = scrollY; vel = 0; }
+      goal = Math.min(lenis.limit, Math.max(0, goal + deltaY)); return false;
+    } });
     lenis.on('scroll', ScrollTrigger.update);
-    let clock = 0; // a slow frame pauses the glide instead of turning into a jump
-    gsap.ticker.add((t, dt) => lenis.raf(clock += Math.min(dt, 34)));
+    const glide = (s) => {
+      if (goal === null) return;
+      if (Math.abs(scrollY - put) > 3) { goal = null; return; } // keyboard, scrollbar or touch took over
+      const d = pos - goal, c = vel + pull * d, k = Math.exp(-pull * s);
+      pos = goal + (d + c * s) * k; vel = (vel - pull * c * s) * k; put = pos;
+      const done = Math.abs(pos - goal) < .4 && Math.abs(vel) < 5; if (done) put = pos = goal;
+      lenis.scrollTo(pos, { immediate: true, force: true }); if (done) goal = null;
+    };
+    // A slow frame pauses the glide instead of turning into a jump.
+    gsap.ticker.add((t, dt) => { const s = Math.min(dt, 34); glide(s / 1000); lenis.raf(clock += s); });
     gsap.ticker.lagSmoothing(0);
   }
 
@@ -61,7 +76,7 @@
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]'), to = a && $(a.getAttribute('href')); if (!to || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault(); const y = to.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(to).scrollMarginTop) || 0);
-    const land = () => { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' }); ScrollTrigger.update(); history.replaceState(null, '', a.hash); to.tabIndex = -1; to.focus({ preventScroll: true }); };
+    const land = () => { goal = null; if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' }); ScrollTrigger.update(); history.replaceState(null, '', a.hash); to.tabIndex = -1; to.focus({ preventScroll: true }); };
     gsap.timeline().to(veil, { autoAlpha: 1, duration: .28, ease: 'power1.in' }).add(land).to(veil, { autoAlpha: 0, duration: .6, ease: 'power1.out' }, '+=.08');
   });
   const small = matchMedia('(max-width:760px)');
@@ -76,17 +91,21 @@
     for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c; d += `C${b[0] + (c[0] - a[0]) / 6},${b[1] + (c[1] - a[1]) / 6} ${c[0] - (e[0] - b[0]) / 6},${c[1] - (e[1] - b[1]) / 6} ${c}`; }
     return d;
   }
-  const door = (w, h) => { const o = $('.office'); return [(o.offsetLeft + o.offsetWidth * .652) / w * 100, (o.offsetTop + o.offsetHeight * (.45 - .5)) / h * 100]; };
+  const dm = $('.dm'), under = () => { const c = $('#post-office .copy'), t = $('#post-h'); return c.offsetTop + t.getBoundingClientRect().bottom - c.getBoundingClientRect().top; };
+  const slot = () => { const [w, h] = size($('#post-office')); return small.matches ? { x: (w - dm.offsetWidth) / 2, y: Math.max(h * .315, under() + 18) } : { x: $('#post-office .copy').offsetLeft, y: h * .47 }; };
+  const spot = (fx, fy) => (w, h) => { const o = $('.office'); return [(o.offsetLeft + o.offsetWidth * fx) / w * 100, (o.offsetTop + o.offsetHeight * fy) / h * 100]; };
+  const places = { door: spot(.63, .46), chimney: spot(.68, .1), card: (w, h) => { const s = slot(); return [(s.x + dm.offsetWidth / 2) / w * 100, (s.y + dm.offsetHeight * .5) / h * 100]; } };
   const trails = $$('.trail').map((svg) => {
-    const paths = $$('path', svg), t = { svg, paths, len: 0, at: 0,
-      build() { const [w, h] = size(svg.closest('.scene')), pts = JSON.parse(small.matches ? svg.dataset.m : svg.dataset.d).map((p) => p === 'door' ? door(w, h) : p), d = curve(pts, w, h); paths.forEach((p) => p.setAttribute('d', d)); t.len = paths[0].getTotalLength(); paths.forEach((p) => { p.style.strokeDasharray = `${t.len} ${t.len}`; }); t.draw(t.at); },
-      draw(v) { t.at = v; paths.forEach((p) => { p.style.strokeDashoffset = t.len * (1 - v); }); },
+    const paths = $$('path', svg), comet = svg.matches('.comet'), t = { svg, paths, len: 0, at: 0,
+      build() { const [w, h] = size(svg.closest('.scene')), pts = JSON.parse(small.matches ? svg.dataset.m : svg.dataset.d).map((p) => places[p] ? places[p](w, h) : p), d = curve(pts, w, h); paths.forEach((p) => p.setAttribute('d', d)); t.len = paths[0].getTotalLength(); if (!comet) paths.forEach((p) => { p.style.strokeDasharray = `${t.len} ${t.len}`; }); t.draw(t.at); },
+      // A comet keeps only a short glowing tail, and the tail is drawn in as it arrives.
+      draw(v) { t.at = v; if (comet) return paths.forEach((p, i) => { const tail = [.3, .2, .11][i] * Math.min(1, v * 5, (1 - v) * 5), a = Math.max(0, v - tail) * t.len; p.style.visibility = tail > .002 ? 'inherit' : 'hidden'; p.style.strokeDasharray = `0 ${a} ${v * t.len - a} ${t.len * 2}`; }); paths.forEach((p) => { p.style.strokeDashoffset = t.len * (1 - v); }); },
       point: (v) => paths[0].getPointAtLength(t.len * Math.min(1, Math.max(0, v))) };
     t.build(); return t;
   });
   ScrollTrigger.addEventListener('refreshInit', () => trails.forEach((t) => t.build()));
   const trail = (sel) => trails.find((t) => t.svg.matches(sel));
-  const ride = (el, t, vars) => { const o = { v: vars.from ?? 0 }; return { o, to: { v: vars.to ?? 1, ease: vars.ease || 'none', duration: vars.duration, onUpdate() { const p = t.point(o.v); gsap.set(el, { x: p.x, y: p.y }); if (vars.draw) t.draw(o.v); } } }; };
+  const ride = (el, t, vars) => { const o = { v: vars.from ?? 0 }; return { o, to: { v: vars.to ?? 1, ease: vars.ease || 'none', duration: vars.duration, onUpdate() { const p = t.point(o.v); gsap.set(el, { x: p.x, y: p.y }); if (vars.draw) t.draw(o.v); vars.move?.(o.v, p); } } }; };
 
   /* Camera: a slow drift only. No zoom: big scale changes on a full-screen picture cause motion sickness */
   $$('.scene').forEach((s) => gsap.fromTo($('.plate picture', s), { yPercent: 0 }, { yPercent: -7, ease: 'none', scrollTrigger: act(s, { end: 'bottom top' }) }));
@@ -115,33 +134,53 @@
 
   /* Post office: the comment goes in, the letter comes out */
   const po = $('#post-office'), inn = trail('#post-office .trail:not(.out)'), out = trail('#post-office .out');
-  const inE = $('.fly-in'), outE = $('.fly-out'), dm = $('.dm'), [h1, h2] = $$('.swap span');
+  const inE = $('.fly-in'), outE = $('.fly-out'), env = $('.env'), puff = $('.puff'), glints = $$('.glints i'), [h1, h2] = $$('.swap span');
   gsap.set(outE, { xPercent: -50, yPercent: -50, autoAlpha: 0 });
   gsap.fromTo('.office', { y: () => innerHeight * .4 }, { y: 0, ease: 'none', scrollTrigger: { trigger: po, start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true } });
-  const a = ride(inE, inn, { duration: .34, draw: true, ease: 'sine.inOut' }), b = ride(outE, out, { duration: .26, draw: true, ease: 'sine.inOut' });
+  // Sparks fall a little behind the traveller and go out one by one.
+  const sparkle = (t) => (v) => glints.forEach((g, i) => { const at = v - .025 - i * .026, p = t.point(at), on = at > 0 && v < .995 ? Math.min(1, (1 - v) * 7) : 0; gsap.set(g, { x: p.x + Math.sin(i * 2.4 + v * 9) * (8 + i * 3), y: p.y + Math.cos(i * 1.9 + v * 7) * (8 + i * 3) + i * 3, scale: (1.15 - i * .11) * (.7 + .3 * Math.sin(v * 60 + i * 2)), opacity: on * (1 - i * .1) }); });
+  const glow = [sparkle(inn), sparkle(out)];
+  const a = ride(inE, inn, { duration: .31, draw: true, ease: 'sine.inOut', move: glow[0] });
+  const b = ride(outE, out, { duration: .33, draw: true, ease: 'sine.inOut', move(v, p) {
+    glow[1](v); const q = out.point(v - .012), n = out.point(v + .012), d = Math.hypot(n.x - q.x, n.y - q.y) || 1, calm = Math.min(1, (1 - v) * 5);
+    gsap.set(env, { rotation: ((n.y - q.y) / d * -17 + 4) * calm, rotationY: Math.sin(v * 15) * 24 * calm }); // leans into the curve, flutters, then settles
+  } });
   inn.draw(0); out.draw(0); gsap.set(h2, { autoAlpha: 0, y: 30 });
-  const under = () => { const c = $('#post-office .copy'), t = $('#post-h'); return c.offsetTop + t.getBoundingClientRect().bottom - c.getBoundingClientRect().top; };
-  const slot = () => { const [w, h] = size(po); return small.matches ? { x: (w - dm.offsetWidth) / 2, y: Math.max(h * .315, under() + 18) } : { x: $('#post-office .copy').offsetLeft, y: h * .47 }; };
+  gsap.set(env, { transformPerspective: 800 }); gsap.set('.lid-up', { transformOrigin: '50% 100%', scaleY: 0 }); gsap.set('.lid', { transformOrigin: '50% 0%' });
   gsap.set(dm, { left: 0, top: 0 });
+  const vent = () => { const [w, h] = size(po), [x, y] = places.chimney(w, h); return { x: x * w / 100, y: y * h / 100 }; };
   gsap.timeline({ scrollTrigger: act(po, { start: 'top 25%' }), defaults: { ease: 'power2.out' } })
-    .to(a.o, a.to, .04)
-    .fromTo(inE, { scale: 1.15 }, { scale: .28, duration: .16, ease: 'power1.in' }, .24)
-    .to(inE, { autoAlpha: 0, duration: .02 }, .385)
-    .to('.halo', { opacity: 1, scale: 1.25, duration: .07 }, .38)
-    .fromTo('.office .iso', { scale: 1 }, { scale: 1.045, duration: .05, transformOrigin: '50% 70%' }, .38)
-    .to('.office .iso', { scale: 1, duration: .06 }, .43)
-    .to('.halo', { opacity: .45, scale: 1, duration: .16 }, .46)
-    .to(h1, { autoAlpha: 0, y: -30, duration: .05, ease: 'power1.in' }, .42).to(h2, { autoAlpha: 1, y: 0, duration: .08 }, .46)
-    .to('#post-office .body', { autoAlpha: 0, duration: .05 }, .6)
-    .to('#post-office .lift', { y: () => small.matches ? 0 : innerHeight * -.15, duration: .12, ease: 'power2.inOut' }, .6)
-    .set(outE, { autoAlpha: 1 }, .45)
-    .to(b.o, b.to, .45)
-    .fromTo(outE, { scale: .12, rotation: -30 }, { scale: 1.5, rotation: 8, duration: .26 }, .45)
-    .to(outE, { autoAlpha: 0, scale: 2, duration: .05 }, .71)
-    .fromTo(dm, { autoAlpha: 0, x: () => slot().x, y: () => slot().y + 60, scale: .72, rotation: -5 }, { autoAlpha: 1, x: () => slot().x, y: () => slot().y, scale: 1, rotation: 0, duration: .1, ease: 'back.out(1.3)' }, .71)
-    .from('.dm .link', { autoAlpha: 0, y: 14, duration: .05 }, .8)
-    .from('.dm .under', { autoAlpha: 0, duration: .05 }, .85)
-    .to({}, { duration: .1 }, .9);
+    // The comment glides in and up the garden path
+    .to(a.o, a.to, .03)
+    .fromTo(inE, { scale: 1.15 }, { scale: .8, duration: .2, ease: 'sine.inOut' }, .06)
+    .to(inE, { scale: .14, duration: .075, ease: 'power1.in' }, .265)
+    .to(inE, { autoAlpha: 0, duration: .012 }, .33)
+    // The house takes it: light swells, the island dips, the chimney puffs
+    .to('.halo', { opacity: 1, scale: 1.25, duration: .06 }, .325)
+    .to('.office .iso', { y: 9, scaleY: .985, transformOrigin: '50% 80%', duration: .035, ease: 'sine.out' }, .33)
+    .to('.office .iso', { y: 0, scaleY: 1, duration: .07, ease: 'sine.inOut' }, .365)
+    .to('.halo', { opacity: .45, scale: 1, duration: .16 }, .4)
+    .to(h1, { autoAlpha: 0, y: -30, duration: .045, ease: 'power1.in' }, .36).to(h2, { autoAlpha: 1, y: 0, duration: .07 }, .4)
+    .fromTo(puff, { x: () => vent().x, y: () => vent().y + 14, scale: .15 }, { x: () => vent().x, y: () => vent().y - 26, scale: 1.25, duration: .1 }, .385)
+    .to(puff, { opacity: 1, duration: .025 }, .385).to(puff, { opacity: 0, duration: .07, ease: 'none' }, .415)
+    // The letter leaves through the chimney, loops once and glides down
+    .set(outE, { autoAlpha: 1 }, .4)
+    .to(b.o, b.to, .4)
+    .fromTo(outE, { scale: .1 }, { scale: .72, duration: .1 }, .4)
+    .to(outE, { scale: 1.12, duration: .19, ease: 'sine.inOut' }, .54)
+    .to('#post-office .body', { autoAlpha: 0, duration: .05 }, .5)
+    .to('#post-office .lift', { y: () => small.matches ? 0 : innerHeight * -.15, duration: .13, ease: 'sine.inOut' }, .5)
+    // It opens, and the DM comes out of it
+    .to('.lid', { scaleY: .001, duration: .028, ease: 'power1.in' }, .735)
+    .to('.lid-up', { scaleY: 1, duration: .035 }, .763)
+    .to('.letter', { y: -50, duration: .05 }, .775)
+    .fromTo(dm, { autoAlpha: 0 }, { autoAlpha: 1, duration: .022, ease: 'none' }, .805)
+    .fromTo(dm, { x: () => slot().x, y: () => slot().y - 46, scale: .46 }, { x: () => slot().x, y: () => slot().y, scale: 1, duration: .075, ease: 'power3.out' }, .805)
+    .to(env, { x: () => dm.offsetWidth * (small.matches ? .3 : .47), y: () => dm.offsetHeight * .44, rotation: 11, scale: .84, duration: .08, ease: 'power2.inOut' }, .81)
+    .to('.letter', { y: -20, duration: .05 }, .82)
+    .from('.dm .link', { autoAlpha: 0, y: 14, duration: .035 }, .87)
+    .from('.dm .under', { autoAlpha: 0, duration: .035 }, .9)
+    .to({}, { duration: .06 }, .94);
   rise('#post-office .place,#post-office .swap', po);
 
   /* Garden: emails bloom */
@@ -184,11 +223,15 @@
 
   /* Big pictures become ready-made GPU textures right after load, one at a time.
      Otherwise the browser unpacks each one at the moment its scene appears, and the scroll hitches. */
+  const helper = window.Worker && window.OffscreenCanvas ? new Worker('js/pictures.js') : null, waiting = new Map(); let ticket = 0;
+  if (helper) { helper.onmessage = ({ data }) => { waiting.get(data.id)?.(data.bmp); waiting.delete(data.id); }; helper.onerror = () => { waiting.forEach((f) => f()); waiting.clear(); }; }
+  const unpack = (url, w, h) => new Promise((f) => { if (!helper) return f(); waiting.set(++ticket, f); helper.postMessage({ id: ticket, url, w, h }); });
   async function ready(img) {
     img.loading = 'eager'; await img.decode();
     const ar = img.naturalWidth / img.naturalHeight, r = Math.min(devicePixelRatio, 2), w = Math.round(Math.min(3200, Math.max(img.clientWidth, img.clientHeight * ar) * r));
-    const bmp = await createImageBitmap(await (await fetch(img.currentSrc)).blob(), { resizeWidth: w, resizeHeight: Math.round(w / ar), resizeQuality: 'high' });
-    const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height; c.getContext('2d').drawImage(bmp, 0, 0); bmp.close();
+    const bmp = await unpack(img.currentSrc, w, Math.round(w / ar)); if (!bmp) return;
+    // The bitmap is handed over, not redrawn: copying a picture this size stalls the page for 60 ms.
+    const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height; c.getContext('bitmaprenderer').transferFromImageBitmap(bmp);
     if (img.alt) { c.setAttribute('role', 'img'); c.setAttribute('aria-label', img.alt); }
     img.after(c); requestAnimationFrame(() => requestAnimationFrame(() => { img.hidden = true; }));
   }
@@ -197,12 +240,15 @@
   const frames = (n) => new Promise((f) => (function k() { n-- ? requestAnimationFrame(k) : f(); })());
   async function rehearse() {
     for (const s of $$('.scene .stage')) {
+      await still();
       const c = s.cloneNode(true); c.inert = true; c.setAttribute('aria-hidden', 'true'); c.classList.add('rehearse');
       c.querySelectorAll('.plate,.plate canvas').forEach((e) => e.remove()); [c, ...c.querySelectorAll('*')].forEach((e) => { e.removeAttribute('id'); e.style.visibility = 'visible'; if (e !== c) e.style.opacity = e.childElementCount ? .97 : .98; if (e.tagName === 'path') e.style.strokeDashoffset = 200; });
       s.parentNode.append(c); await frames(4); c.remove(); await rest();
     }
   }
-  const prepare = async () => { await rehearse(); for (const p of big) { try { await ready(p); } catch { /* the plain picture stays */ } await rest(); } document.documentElement.dataset.ready = ''; };
+  let moved = 0; addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
+  const still = async () => { while (performance.now() - moved < 500) await new Promise((f) => setTimeout(f, 120)); };
+  const prepare = async () => { for (const p of big) { try { await ready(p); } catch { /* the plain picture stays */ } await rest(); } await rehearse(); document.documentElement.dataset.ready = ''; };
   if (document.readyState === 'complete') prepare(); else addEventListener('load', prepare);
 
   document.fonts.ready.then(() => ScrollTrigger.refresh());

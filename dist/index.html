@@ -79,8 +79,9 @@
 <section class="scene" id="post-office" aria-labelledby="post-h">
   <div class="stage">
     <div class="plate"><picture><source media="(max-width:760px)" srcset="assets/post-m.webp"><img srcset="assets/post-md.webp 2240w, assets/post.webp 3200w" sizes="max(100vw, 250vh)" src="assets/post.webp" alt="" width="3200" height="1786" loading="lazy"></picture></div>
-    <svg class="trail" aria-hidden="true" data-d='[[-4,14],[18,19],[38,24],[47,41],[58,52],"door"]' data-m='[[-8,37],[6,44],[16,57],[42,64],"door"]'><path/><path/></svg>
-    <svg class="trail out" aria-hidden="true" data-d='["door",[70,80],[52,86],[34,78],[20,62]]' data-m='["door",[74,84],[36,74],[50,48]]'><path/><path/></svg>
+    <svg class="trail comet" aria-hidden="true" data-d='[[-8,17],[16,11],[36,17],[47,40],[56,62],[68,65],"door"]' data-m='[[-14,52],[8,70],[32,77],[52,73],"door"]'><path/><path/><path/></svg>
+    <svg class="trail comet out" aria-hidden="true" data-d='["chimney",[69,9],[57,11],[45,21],[41,37],[47,46],[53,36],[46,25],[35,33],[24,50],"card"]' data-m='["chimney",[76,38],[84,46],[80,61],[60,66],"card"]'><path/><path/><path/></svg>
+    <div class="puff" aria-hidden="true"></div>
     <div class="spr office"><div class="bob slow"><div class="halo"></div><div class="iso"><img src="assets/office.webp" alt="A floating post office shaped like a chat bubble" loading="lazy" width="1700" height="1739"></div></div></div>
     <div class="copy"><div class="lift">
       <p class="place">The Post Office</p>
@@ -88,7 +89,16 @@
       <p class="body">DMLand sends the DM first, then answers under the comment. Each comment gets one DM.</p>
     </div></div>
     <div class="fly-in" aria-hidden="true"><span class="bubble"><b data-word>GUIDE</b></span></div>
-    <img class="fly-out" src="assets/envelope.webp" alt="" loading="lazy">
+    <div class="fly-out" aria-hidden="true"><svg class="env" viewBox="0 0 240 160">
+      <defs><linearGradient id="e1" x2="0" y2="1"><stop stop-color="#ffe9c6"/><stop offset="1" stop-color="#f6c58c"/></linearGradient><linearGradient id="e2" x2="0" y2="1"><stop stop-color="#fff3dc"/><stop offset="1" stop-color="#fad3a0"/></linearGradient><linearGradient id="e3" x2="0" y2="1"><stop stop-color="#b8705a"/><stop offset="1" stop-color="#e09a68"/></linearGradient><linearGradient id="e4" x2="1" y2="1"><stop stop-color="#f6a13f"/><stop offset=".55" stop-color="#e8558a"/><stop offset="1" stop-color="#8f5bf0"/></linearGradient></defs>
+      <path class="lid-up" d="M8 12 108 -70Q120 -79 132 -70L232 12Z" fill="url(#e3)"/>
+      <rect x="4" y="6" width="232" height="150" rx="13" fill="url(#e3)"/>
+      <g class="letter"><rect x="20" y="14" width="200" height="134" rx="12" fill="#fff"/><rect x="38" y="34" width="84" height="10" rx="5" fill="#d9cddd"/><rect x="38" y="54" width="150" height="10" rx="5" fill="#ece4ee"/></g>
+      <path d="M4 20 112 92Q120 97 128 92L236 20V143Q236 156 223 156H17Q4 156 4 143Z" fill="url(#e1)"/>
+      <path d="M9 152 104 82M231 152 136 82" stroke="#d99a62" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/>
+      <g class="lid"><path d="M17 6H223Q239 7 230 19L133 101Q120 111 107 101L10 19Q1 7 17 6Z" fill="url(#e2)" stroke="#dfa36c" stroke-width="1.6"/><circle cx="120" cy="96" r="22" fill="url(#e4)"/><g fill="#fff6e6"><circle cx="111" cy="96" r="3.4"/><circle cx="120" cy="96" r="3.4"/><circle cx="129" cy="96" r="3.4"/></g></g>
+    </svg></div>
+    <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="dm" role="img" aria-label="Example of the DM a commenter receives">
       <div class="who"><img src="assets/logo.svg" width="34" height="34" alt=""><div><b>your.account</b><small>Active now</small></div></div>
       <p class="msg">Hey! You asked for <b data-word>GUIDE</b>. Here it is.</p>
